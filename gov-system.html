@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام الحكومة الملكية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark: #9B7A2E;
+  --navy: #0A1628;
+  --navy-mid: #112240;
+  --navy-light: #1A3560;
+  --silver: #8E9BB5;
+  --white: #F5F0E8;
+  --danger: #C0392B;
+  --success: #1A6B3A;
+  --text-muted: #6B7A99;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+/* ====== SCREENS ====== */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ====== LOGIN ====== */
+#screen-login {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, #1A3560 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.login-pattern {
+  position: absolute; inset: 0;
+  opacity: 0.04;
+  background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.login-box {
+  position: relative; z-index: 1;
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 16px;
+  padding: 48px 40px;
+  width: 420px;
+  max-width: 95vw;
+  box-shadow: 0 0 60px rgba(201,168,76,0.08);
+}
+
+.login-crown {
+  text-align: center;
+  font-size: 52px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 12px rgba(201,168,76,0.4));
+}
+
+.login-title {
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+
+.login-sub {
+  text-align: center;
+  font-size: 13px;
+  color: var(--silver);
+  margin-bottom: 36px;
+}
+
+.login-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+  margin-bottom: 32px;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  color: var(--silver);
+  margin-bottom: 6px;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  direction: rtl;
+}
+.form-input:focus { border-color: var(--gold); }
+.form-input::placeholder { color: var(--text-muted); }
+
+.btn-login {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  border-radius: 8px;
+  color: var(--navy);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 8px;
+}
+.btn-login:hover { opacity: 0.9; }
+.btn-login:active { transform: scale(0.98); }
+
+.login-error {
+  background: rgba(192,57,43,0.15);
+  border: 1px solid rgba(192,57,43,0.4);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #E74C3C;
+  margin-top: 12px;
+  display: none;
+  text-align: center;
+}
+.login-error.show { display: block; }
+
+/* ====== MAIN APP ====== */
+#screen-app {
+  flex-direction: column;
+}
+
+/* TOP NAV */
+.topnav {
+  background: var(--navy-mid);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky; top: 0; z-index: 100;
+}
+
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.nav-brand span { font-size: 24px; }
+
+.nav-user {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.nav-user-info {
+  text-align: left;
+}
+.nav-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+.nav-user-role {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.nav-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--navy);
+}
+
+.btn-logout {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 6px;
+  color: var(--silver);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.2s;
+}
+.btn-logout:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SIDEBAR + CONTENT */
+.app-body {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--navy-mid);
+  border-left: 1px solid rgba(201,168,76,0.1);
+  padding: 20px 0;
+  flex-shrink: 0;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 0 12px;
+  margin-bottom: 8px;
+}
+
+.sidebar-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  padding: 8px 12px 4px;
+  text-transform: uppercase;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 13px;
+  color: var(--silver);
+  margin-bottom: 2px;
+}
+.sidebar-item:hover { background: rgba(255,255,255,0.05); color: var(--white); }
+.sidebar-item.active { background: rgba(201,168,76,0.15); color: var(--gold); }
+.sidebar-item .icon { font-size: 16px; width: 20px; text-align: center; }
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* PAGE HEADER */
+.page-header {
+  margin-bottom: 28px;
+}
+.page-header h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.page-header p {
+  font-size: 13px;
+  color: var(--silver);
+}
+
+/* STATS GRID */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  padding: 20px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--silver);
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ORG TREE */
+.org-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.org-level { width: 100%; }
+
+.org-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  padding: 0 8px;
+}
+
+.org-connector-down {
+  width: 2px;
+  height: 24px;
+  background: rgba(201,168,76,0.4);
+  margin: 0 auto;
+}
+
+.org-connector-h {
+  height: 2px;
+  background: rgba(201,168,76,0.3);
+  flex: 1;
+  align-self: center;
+  max-width: 300px;
+}
+
+.org-node {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 10px;
+  padding: 12px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+  max-width: 160px;
+  position: relative;
+}
+.org-node:hover { border-color: var(--gold); transform: translateY(-2px); }
+.org-node.tier-1 { border-color: var(--gold); background: rgba(201,168,76,0.1); min-width: 180px; }
+.org-node.tier-2 { border-color: rgba(201,168,76,0.5); }
+.org-node.tier-3 { min-width: 110px; }
+
+.org-node-icon { font-size: 22px; margin-bottom: 4px; }
+.org-node-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.3;
+}
+.org-node-sub {
+  font-size: 10px;
+  color: var(--silver);
+  margin-top: 2px;
+}
+.org-node-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(201,168,76,0.2);
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+/* MINISTRIES GRID */
+.ministries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.ministry-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ministry-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-2px); }
+.ministry-card.active { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+.ministry-icon { font-size: 28px; margin-bottom: 10px; }
+.ministry-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.ministry-minister {
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.ministry-staff {
+  font-size: 11px;
+  color: var(--silver);
+}
+
+/* ACCOUNTS TABLE */
+.table-wrap {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  outline: none;
+  width: 220px;
+  direction: rtl;
+}
+.search-input:focus { border-color: var(--gold); }
+.search-input::placeholder { color: var(--text-muted); }
+
+.btn-primary {
+  padding: 8px 18px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  border-radius: 8px;
+  color: var(--navy);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.btn-primary:hover { opacity: 0.85; }
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  background: rgba(201,168,76,0.08);
+  padding: 12px 16px;
+  text-align: right;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--white);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badge-gold { background: rgba(201,168,76,0.2); color: var(--gold); }
+.badge-blue { background: rgba(52,152,219,0.2); color: #5DADE2; }
+.badge-green { background: rgba(26,107,58,0.3); color: #58D68D; }
+.badge-red { background: rgba(192,57,43,0.2); color: #E74C3C; }
+.badge-gray { background: rgba(142,155,181,0.15); color: var(--silver); }
+
+.action-btns { display: flex; gap: 6px; }
+.btn-sm {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  border: 1px solid;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.15s;
+}
+.btn-edit { background: transparent; border-color: rgba(201,168,76,0.4); color: var(--gold); }
+.btn-edit:hover { background: rgba(201,168,76,0.1); }
+.btn-delete { background: transparent; border-color: rgba(192,57,43,0.4); color: #E74C3C; }
+.btn-delete:hover { background: rgba(192,57,43,0.1); }
+.btn-view { background: transparent; border-color: rgba(52,152,219,0.4); color: #5DADE2; }
+.btn-view:hover { background: rgba(52,152,219,0.1); }
+
+/* MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(10,22,40,0.85);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 16px;
+  padding: 32px;
+  width: 480px;
+  max-width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-title {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px; left: 20px;
+  background: transparent;
+  border: none;
+  color: var(--silver);
+  font-size: 22px;
+  cursor: pointer;
+  transition: color 0.15s;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--white); }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px;
+  padding: 11px 14px;
+  color: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  outline: none;
+  direction: rtl;
+  cursor: pointer;
+}
+.form-select:focus { border-color: var(--gold); }
+.form-select option { background: var(--navy-mid); }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.btn-cancel {
+  padding: 9px 20px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: var(--silver);
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-cancel:hover { border-color: var(--white); color: var(--white); }
+
+.user-avatar-big {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--navy);
+  margin: 0 auto 16px;
+  border: 2px solid rgba(201,168,76,0.4);
+}
+
+.profile-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 13px;
+}
+.profile-info-row:last-child { border-bottom: none; }
+.profile-info-label { color: var(--silver); }
+.profile-info-value { color: var(--white); font-weight: 500; }
+
+/* RANK TIER COLORS */
+.rank-1 { color: #FFD700; }
+.rank-2 { color: #C9A84C; }
+.rank-3 { color: #85B7EB; }
+.rank-4 { color: #58D68D; }
+.rank-5 { color: var(--silver); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 3px; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main-content { padding: 16px; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="screen-login" class="screen active">
+  <div class="login-bg"></div>
+  <div class="login-pattern"></div>
+  <div class="login-box">
+    <div class="login-crown">👑</div>
+    <div class="login-title">المملكة الرقمية</div>
+    <div class="login-sub">نظام إدارة الحكومة الملكية</div>
+    <div class="login-divider"></div>
+    <div class="form-group">
+      <label class="form-label">اسم المستخدم</label>
+      <input class="form-input" id="login-user" type="text" placeholder="أدخل اسم المستخدم">
+    </div>
+    <div class="form-group">
+      <label class="form-label">كلمة المرور</label>
+      <input class="form-input" id="login-pass" type="password" placeholder="أدخل كلمة المرور">
+    </div>
+    <button class="btn-login" onclick="doLogin()">دخول إلى النظام</button>
+    <div class="login-error" id="login-error">اسم المستخدم أو كلمة المرور غير صحيحة</div>
+    <div style="margin-top:20px; padding:12px; background:rgba(255,255,255,0.03); border-radius:8px; font-size:11px; color:var(--text-muted); text-align:center; line-height:1.8;">
+      حسابات تجريبية:<br>
+      <span style="color:var(--gold)">king / king123</span> — الملك &nbsp;|&nbsp;
+      <span style="color:var(--silver)">admin / admin123</span> — المدير
+    </div>
+  </div>
+</div>
+
+<!-- ========== APP SCREEN ========== -->
+<div id="screen-app" class="screen">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <span>👑</span>
+      <span>المملكة الرقمية</span>
+    </div>
+    <div class="nav-user">
+      <div class="nav-user-info">
+        <div class="nav-user-name" id="nav-name">—</div>
+        <div class="nav-user-role" id="nav-role">—</div>
+      </div>
+      <div class="nav-avatar" id="nav-avatar">م</div>
+      <button class="btn-logout" onclick="doLogout()">خروج</button>
+    </div>
+  </nav>
+
+  <div class="app-body">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <div class="sidebar-section">
+        <div class="sidebar-item active" onclick="showPage('dashboard', this)">
+          <span class="icon">📊</span> لوحة التحكم
+        </div>
+        <div class="sidebar-item" onclick="showPage('org', this)">
+          <span class="icon">🏛️</span> الهيكل التنظيمي
+        </div>
+        <div class="sidebar-item" onclick="showPage('ministries', this)">
+          <span class="icon">🏢</span> الوزارات
+        </div>
+      </div>
+      <div class="sidebar-section-label">إدارة النظام</div>
+      <div class="sidebar-section">
+        <div class="sidebar-item" onclick="showPage('accounts', this)">
+          <span class="icon">👥</span> الحسابات
+        </div>
+        <div class="sidebar-item" onclick="showPage('ranks', this)">
+          <span class="icon">🎖️</span> الرتب والمناصب
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h1>لوحة التحكم</h1>
+          <p>نظرة عامة على حالة المملكة</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">إجمالي الحسابات</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-sub">حساب نشط في النظام</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">الوزارات</div>
+            <div class="stat-value">14</div>
+            <div class="stat-sub">وزارة حكومية</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">المسؤولون الكبار</div>
+            <div class="stat-value" id="stat-senior">0</div>
+            <div class="stat-sub">وزير فأعلى</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">الموظفون</div>
+            <div class="stat-value" id="stat-staff">0</div>
+            <div class="stat-sub">موظف حكومي</div>
+          </div>
+        </div>
+
+        <div class="page-header" style="margin-top:8px;">
+          <h1 style="font-size:18px;">آخر الحسابات المضافة</h1>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="recent-table">
+            <thead><tr>
+              <th>الاسم</th><th>المنصب</th><th>الوزارة</th><th>الحالة</th>
+            </tr></thead>
+            <tbody id="recent-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORG CHART -->
+      <div id="page-org" class="page">
+        <div class="page-header">
+          <h1>الهيكل التنظيمي</h1>
+          <p>التسلسل الكامل من الملك إلى الموظف</p>
+        </div>
+        <div class="org-tree">
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-1">
+                <div class="org-node-icon">👑</div>
+                <div class="org-node-title">الملك</div>
+                <div class="org-node-sub">رأس الدولة</div>
+                <div class="org-node-badge">المرتبة الأولى</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-2">
+                <div class="org-node-icon">🤴</div>
+                <div class="org-node-title">ولي العهد</div>
+                <div class="org-node-sub">النائب الأول</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-2">
+                <div class="org-node-icon">🏛️</div>
+                <div class="org-node-title">رئيس الوزراء</div>
+                <div class="org-node-sub">رئيس الحكومة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <!-- السلطات الثلاث -->
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-3">
+                <div class="org-node-icon">⚖️</div>
+                <div class="org-node-title">البرلمان</div>
+                <div class="org-node-sub">السلطة التشريعية</div>
+              </div>
+              <div class="org-node tier-3">
+                <div class="org-node-icon">🏢</div>
+                <div class="org-node-title">مجلس الوزراء</div>
+                <div class="org-node-sub">السلطة التنفيذية</div>
+              </div>
+              <div class="org-node tier-3">
+                <div class="org-node-icon">🔨</div>
+                <div class="org-node-title">المحكمة العليا</div>
+                <div class="org-node-sub">السلطة القضائية</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <!-- الوزارات الكبرى -->
+          <div class="org-level">
+            <div class="org-row" style="gap:8px;">
+              <div class="org-node tier-3" style="min-width:100px;max-width:110px;">
+                <div class="org-node-icon">🛡️</div>
+                <div class="org-node-title" style="font-size:11px;">وزارة الدفاع</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:100px;max-width:110px;">
+                <div class="org-node-icon">🏠</div>
+                <div class="org-node-title" style="font-size:11px;">وزارة الداخلية</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:100px;max-width:110px;">
+                <div class="org-node-icon">🌐</div>
+                <div class="org-node-title" style="font-size:11px;">وزارة الخارجية</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:100px;max-width:110px;">
+                <div class="org-node-icon">💰</div>
+                <div class="org-node-title" style="font-size:11px;">وزارة المالية</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:100px;max-width:110px;">
+                <div class="org-node-icon">📚</div>
+                <div class="org-node-title" style="font-size:11px;">وزارة التعليم</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">👔</div>
+                <div class="org-node-title">الوزير</div>
+                <div class="org-node-sub">رئيس الوزارة</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">📋</div>
+                <div class="org-node-title">نائب الوزير</div>
+                <div class="org-node-sub">وكيل الوزارة</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">🗂️</div>
+                <div class="org-node-title">المدير العام</div>
+                <div class="org-node-sub">رئيس القطاع</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">📁</div>
+                <div class="org-node-title">مدير الإدارة</div>
+                <div class="org-node-sub">رئيس القسم</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">🔎</div>
+                <div class="org-node-title">رئيس القسم</div>
+                <div class="org-node-sub">المشرف المباشر</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-connector-down"></div>
+
+          <div class="org-level">
+            <div class="org-row">
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">🧑‍💼</div>
+                <div class="org-node-title">الأخصائي</div>
+                <div class="org-node-sub">كفاءة تقنية</div>
+              </div>
+              <div class="org-node tier-3" style="min-width:130px;">
+                <div class="org-node-icon">👷</div>
+                <div class="org-node-title">الموظف الحكومي</div>
+                <div class="org-node-sub">الخط الأمامي</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MINISTRIES -->
+      <div id="page-ministries" class="page">
+        <div class="page-header">
+          <h1>الوزارات</h1>
+          <p>قائمة جميع الوزارات والمسؤولين</p>
+        </div>
+        <div class="ministries-grid" id="ministries-grid"></div>
+      </div>
+
+      <!-- ACCOUNTS -->
+      <div id="page-accounts" class="page">
+        <div class="page-header">
+          <h1>إدارة الحسابات</h1>
+          <p>إضافة وتعديل حسابات المسؤولين والموظفين</p>
+        </div>
+        <div class="table-wrap">
+          <div class="table-toolbar">
+            <input class="search-input" id="search-accounts" type="text" placeholder="🔍  بحث عن حساب..." oninput="renderAccounts()">
+            <button class="btn-primary" onclick="openAddModal()">＋ إضافة حساب</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead><tr>
+                <th>#</th>
+                <th>الاسم الكامل</th>
+                <th>المنصب</th>
+                <th>الوزارة</th>
+                <th>اسم المستخدم</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr></thead>
+              <tbody id="accounts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RANKS -->
+      <div id="page-ranks" class="page">
+        <div class="page-header">
+          <h1>الرتب والمناصب</h1>
+          <p>التسلسل الوظيفي الكامل في المملكة</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr>
+              <th>المرتبة</th><th>المنصب</th><th>النطاق</th><th>الصلاحيات</th><th>عدد الشاغلين</th>
+            </tr></thead>
+            <tbody id="ranks-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ========== MODALS ========== -->
+
+<!-- Add/Edit Account -->
+<div class="modal-overlay" id="modal-account">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-account')">✕</button>
+    <div class="modal-title" id="modal-account-title">إضافة حساب جديد</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">الاسم الأول</label>
+        <input class="form-input" id="f-fname" type="text" placeholder="الاسم الأول">
+      </div>
+      <div class="form-group">
+        <label class="form-label">اسم العائلة</label>
+        <input class="form-input" id="f-lname" type="text" placeholder="اسم العائلة">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">اسم المستخدم</label>
+      <input class="form-input" id="f-username" type="text" placeholder="username">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <input class="form-input" id="f-password" type="password" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label class="form-label">المنصب</label>
+        <select class="form-select" id="f-rank">
+          <option value="">اختر المنصب</option>
+          <option value="الملك">الملك</option>
+          <option value="ولي العهد">ولي العهد</option>
+          <option value="رئيس الوزراء">رئيس الوزراء</option>
+          <option value="وزير">وزير</option>
+          <option value="نائب الوزير">نائب الوزير</option>
+          <option value="المدير العام">المدير العام</option>
+          <option value="مدير إدارة">مدير إدارة</option>
+          <option value="رئيس قسم">رئيس قسم</option>
+          <option value="أخصائي">أخصائي</option>
+          <option value="موظف حكومي">موظف حكومي</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">الوزارة</label>
+        <select class="form-select" id="f-ministry">
+          <option value="">اختر الوزارة</option>
+          <option>ديوان الملك</option>
+          <option>رئاسة الوزراء</option>
+          <option>وزارة الدفاع</option>
+          <option>وزارة الداخلية</option>
+          <option>وزارة الخارجية</option>
+          <option>وزارة المالية</option>
+          <option>وزارة التعليم</option>
+          <option>وزارة الصحة</option>
+          <option>وزارة العدل</option>
+          <option>وزارة الاقتصاد</option>
+          <option>وزارة الطاقة</option>
+          <option>وزارة النقل</option>
+          <option>وزارة الإسكان</option>
+          <option>وزارة الثقافة</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">الحالة</label>
+        <select class="form-select" id="f-status">
+          <option value="نشط">نشط</option>
+          <option value="معلق">معلق</option>
+          <option value="موقوف">موقوف</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-account')">إلغاء</button>
+      <button class="btn-primary" onclick="saveAccount()">حفظ الحساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- View Account -->
+<div class="modal-overlay" id="modal-view">
+  <div class="modal" style="max-width:380px;">
+    <button class="modal-close" onclick="closeModal('modal-view')">✕</button>
+    <div class="modal-title">بيانات الحساب</div>
+    <div id="modal-view-content"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-view')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const RANKS_DATA = [
+  {rank:1, title:'الملك', scope:'الدولة كاملة', perms:'صلاحيات مطلقة'},
+  {rank:2, title:'ولي العهد', scope:'الدولة كاملة', perms:'صلاحيات تنفيذية عليا'},
+  {rank:3, title:'رئيس الوزراء', scope:'الحكومة', perms:'إدارة مجلس الوزراء'},
+  {rank:4, title:'وزير', scope:'الوزارة', perms:'قرارات وزارية'},
+  {rank:5, title:'نائب الوزير', scope:'الوزارة', perms:'إدارة الوزارة'},
+  {rank:6, title:'المدير العام', scope:'القطاع', perms:'إدارة القطاع'},
+  {rank:7, title:'مدير إدارة', scope:'الإدارة', perms:'إدارة الفريق'},
+  {rank:8, title:'رئيس قسم', scope:'القسم', perms:'الإشراف على الموظفين'},
+  {rank:9, title:'أخصائي', scope:'التخصص', perms:'تنفيذ المهام التقنية'},
+  {rank:10, title:'موظف حكومي', scope:'القسم', perms:'المهام اليومية'},
+];
+
+const MINISTRIES_DATA = [
+  {icon:'🛡️', name:'وزارة الدفاع', minister:'', staff:0, color:'#C0392B'},
+  {icon:'🏠', name:'وزارة الداخلية', minister:'', staff:0, color:'#2980B9'},
+  {icon:'🌐', name:'وزارة الخارجية', minister:'', staff:0, color:'#16A085'},
+  {icon:'💰', name:'وزارة المالية', minister:'', staff:0, color:'#C9A84C'},
+  {icon:'📚', name:'وزارة التعليم', minister:'', staff:0, color:'#8E44AD'},
+  {icon:'🏥', name:'وزارة الصحة', minister:'', staff:0, color:'#27AE60'},
+  {icon:'⚖️', name:'وزارة العدل', minister:'', staff:0, color:'#D35400'},
+  {icon:'📈', name:'وزارة الاقتصاد', minister:'', staff:0, color:'#1A5276'},
+  {icon:'⚡', name:'وزارة الطاقة', minister:'', staff:0, color:'#F39C12'},
+  {icon:'🚗', name:'وزارة النقل', minister:'', staff:0, color:'#7F8C8D'},
+  {icon:'🏗️', name:'وزارة الإسكان', minister:'', staff:0, color:'#884EA0'},
+  {icon:'🎨', name:'وزارة الثقافة', minister:'', staff:0, color:'#C0392B'},
+  {icon:'👑', name:'ديوان الملك', minister:'', staff:0, color:'#9B7A2E'},
+  {icon:'🏛️', name:'رئاسة الوزراء', minister:'', staff:0, color:'#1A3560'},
+];
+
+let accounts = JSON.parse(localStorage.getItem('gov_accounts') || '[]');
+let editingId = null;
+let currentUser = null;
+
+const DEFAULT_ACCOUNTS = [
+  {id:1, fname:'عبدالله', lname:'الملكي', username:'king', password:'king123', rank:'الملك', ministry:'ديوان الملك', status:'نشط'},
+  {id:2, fname:'محمد', lname:'الأمير', username:'admin', password:'admin123', rank:'ولي العهد', ministry:'ديوان الملك', status:'نشط'},
+  {id:3, fname:'سعد', lname:'العمري', username:'pm001', password:'pm001', rank:'رئيس الوزراء', ministry:'رئاسة الوزراء', status:'نشط'},
+  {id:4, fname:'خالد', lname:'الدفاعي', username:'def001', password:'def001', rank:'وزير', ministry:'وزارة الدفاع', status:'نشط'},
+  {id:5, fname:'فيصل', lname:'النجدي', username:'int001', password:'int001', rank:'وزير', ministry:'وزارة الداخلية', status:'نشط'},
+  {id:6, fname:'عمر', lname:'الشريف', username:'fin001', password:'fin001', rank:'وزير', ministry:'وزارة المالية', status:'نشط'},
+  {id:7, fname:'نورة', lname:'السالم', username:'edu001', password:'edu001', rank:'وزير', ministry:'وزارة التعليم', status:'نشط'},
+  {id:8, fname:'أحمد', lname:'العتيبي', username:'staff001', password:'staff001', rank:'موظف حكومي', ministry:'وزارة الداخلية', status:'نشط'},
+];
+
+if (!accounts.length) {
+  accounts = DEFAULT_ACCOUNTS;
+  saveData();
+}
+
+function saveData() {
+  localStorage.setItem('gov_accounts', JSON.stringify(accounts));
+}
+
+function doLogin() {
+  const u = document.getElementById('login-user').value.trim();
+  const p = document.getElementById('login-pass').value;
+  const found = accounts.find(a => a.username === u && a.password === p);
+  if (found) {
+    if (found.status === 'موقوف') {
+      document.getElementById('login-error').textContent = 'هذا الحساب موقوف، تواصل مع المدير';
+      document.getElementById('login-error').classList.add('show');
+      return;
+    }
+    currentUser = found;
+    document.getElementById('nav-name').textContent = found.fname + ' ' + found.lname;
+    document.getElementById('nav-role').textContent = found.rank;
+    document.getElementById('nav-avatar').textContent = found.fname[0] + found.lname[0];
+    document.getElementById('login-error').classList.remove('show');
+    document.getElementById('screen-login').classList.remove('active');
+    document.getElementById('screen-app').classList.add('active');
+    renderAll();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-login').classList.contains('active')) doLogin();
+});
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('screen-app').classList.remove('active');
+  document.getElementById('screen-login').classList.add('active');
+}
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+function renderAll() {
+  renderDashboard();
+  renderAccounts();
+  renderMinistries();
+  renderRanks();
+}
+
+function renderDashboard() {
+  document.getElementById('stat-total').textContent = accounts.length;
+  const senior = accounts.filter(a => ['الملك','ولي العهد','رئيس الوزراء','وزير','نائب الوزير'].includes(a.rank));
+  document.getElementById('stat-senior').textContent = senior.length;
+  document.getElementById('stat-staff').textContent = accounts.filter(a => a.rank === 'موظف حكومي').length;
+  const recent = [...accounts].slice(-5).reverse();
+  document.getElementById('recent-body').innerHTML = recent.map(a => `
+    <tr>
+      <td><strong>${a.fname} ${a.lname}</strong></td>
+      <td>${a.rank}</td>
+      <td>${a.ministry || '—'}</td>
+      <td>${badgeHtml(a.status)}</td>
+    </tr>`).join('');
+}
+
+function badgeHtml(status) {
+  const map = {نشط:'badge-green', معلق:'badge-gold', موقوف:'badge-red'};
+  return `<span class="badge ${map[status]||'badge-gray'}">${status}</span>`;
+}
+
+function renderAccounts() {
+  const q = document.getElementById('search-accounts').value.toLowerCase();
+  const filtered = accounts.filter(a =>
+    (a.fname + ' ' + a.lname + a.username + a.rank + a.ministry).toLowerCase().includes(q)
+  );
+  document.getElementById('accounts-body').innerHTML = filtered.map((a, i) => `
+    <tr>
+      <td style="color:var(--text-muted);font-size:12px;">${i+1}</td>
+      <td><strong>${a.fname} ${a.lname}</strong></td>
+      <td><span class="badge badge-gray">${a.rank}</span></td>
+      <td style="color:var(--silver);font-size:12px;">${a.ministry || '—'}</td>
+      <td style="font-family:monospace;font-size:12px;color:var(--gold);">${a.username}</td>
+      <td>${badgeHtml(a.status)}</td>
+      <td>
+        <div class="action-btns">
+          <button class="btn-sm btn-view" onclick="viewAccount(${a.id})">عرض</button>
+          <button class="btn-sm btn-edit" onclick="editAccount(${a.id})">تعديل</button>
+          <button class="btn-sm btn-delete" onclick="deleteAccount(${a.id})">حذف</button>
+        </div>
+      </td>
+    </tr>`).join('');
+}
+
+function renderMinistries() {
+  const grid = document.getElementById('ministries-grid');
+  grid.innerHTML = MINISTRIES_DATA.map(m => {
+    const ministers = accounts.filter(a => a.ministry === m.name && a.rank === 'وزير');
+    const allStaff = accounts.filter(a => a.ministry === m.name);
+    const minName = ministers.length ? ministers[0].fname + ' ' + ministers[0].lname : 'لا يوجد وزير';
+    return `
+    <div class="ministry-card">
+      <div class="ministry-icon">${m.icon}</div>
+      <div class="ministry-name">${m.name}</div>
+      <div class="ministry-minister">${minName}</div>
+      <div class="ministry-staff">${allStaff.length} حساب مسجل</div>
+    </div>`;
+  }).join('');
+}
+
+function renderRanks() {
+  document.getElementById('ranks-body').innerHTML = RANKS_DATA.map(r => {
+    const count = accounts.filter(a => a.rank === r.title).length;
+    return `
+    <tr>
+      <td><span class="badge badge-gold">${r.rank}</span></td>
+      <td><strong>${r.title}</strong></td>
+      <td style="color:var(--silver);font-size:12px;">${r.scope}</td>
+      <td style="color:var(--silver);font-size:12px;">${r.perms}</td>
+      <td><span class="badge badge-blue">${count}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function openAddModal() {
+  editingId = null;
+  document.getElementById('modal-account-title').textContent = 'إضافة حساب جديد';
+  ['fname','lname','username','password'].forEach(f => document.getElementById('f-'+f).value = '');
+  document.getElementById('f-rank').value = '';
+  document.getElementById('f-ministry').value = '';
+  document.getElementById('f-status').value = 'نشط';
+  document.getElementById('modal-account').classList.add('open');
+}
+
+function editAccount(id) {
+  const a = accounts.find(x => x.id === id);
+  if (!a) return;
+  editingId = id;
+  document.getElementById('modal-account-title').textContent = 'تعديل الحساب';
+  document.getElementById('f-fname').value = a.fname;
+  document.getElementById('f-lname').value = a.lname;
+  document.getElementById('f-username').value = a.username;
+  document.getElementById('f-password').value = a.password;
+  document.getElementById('f-rank').value = a.rank;
+  document.getElementById('f-ministry').value = a.ministry;
+  document.getElementById('f-status').value = a.status;
+  document.getElementById('modal-account').classList.add('open');
+}
+
+function saveAccount() {
+  const fname = document.getElementById('f-fname').value.trim();
+  const lname = document.getElementById('f-lname').value.trim();
+  const username = document.getElementById('f-username').value.trim();
+  const password = document.getElementById('f-password').value;
+  const rank = document.getElementById('f-rank').value;
+  const ministry = document.getElementById('f-ministry').value;
+  const status = document.getElementById('f-status').value;
+
+  if (!fname || !lname || !username || !rank) {
+    alert('يرجى تعبئة الحقول المطلوبة');
+    return;
+  }
+
+  if (editingId) {
+    const i = accounts.findIndex(a => a.id === editingId);
+    accounts[i] = {...accounts[i], fname, lname, username, password: password || accounts[i].password, rank, ministry, status};
+  } else {
+    const newId = Math.max(0, ...accounts.map(a => a.id)) + 1;
+    accounts.push({id: newId, fname, lname, username, password: password || '1234', rank, ministry, status});
+  }
+
+  saveData();
+  closeModal('modal-account');
+  renderAll();
+}
+
+function viewAccount(id) {
+  const a = accounts.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('modal-view-content').innerHTML = `
+    <div class="user-avatar-big">${a.fname[0]}${a.lname[0]}</div>
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="font-size:16px;font-weight:600;">${a.fname} ${a.lname}</div>
+      <div style="font-size:13px;color:var(--gold);margin-top:4px;">${a.rank}</div>
+    </div>
+    <div class="profile-info-row"><span class="profile-info-label">الوزارة</span><span class="profile-info-value">${a.ministry || '—'}</span></div>
+    <div class="profile-info-row"><span class="profile-info-label">اسم المستخدم</span><span class="profile-info-value" style="font-family:monospace;color:var(--gold)">${a.username}</span></div>
+    <div class="profile-info-row"><span class="profile-info-label">الحالة</span>${badgeHtml(a.status)}</div>
+  `;
+  document.getElementById('modal-view').classList.add('open');
+}
+
+function deleteAccount(id) {
+  const a = accounts.find(x => x.id === id);
+  if (!a) return;
+  if (!confirm(`هل تريد حذف حساب "${a.fname} ${a.lname}"؟`)) return;
+  accounts = accounts.filter(x => x.id !== id);
+  saveData();
+  renderAll();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
